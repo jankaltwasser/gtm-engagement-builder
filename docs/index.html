@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Engagement testen · SIGNAL LOOP</title>
+<style>
+:root{--bg:#0b0c11;--panel:#13141c;--raised:#1a1b25;--hair:#30313e;--text:#f6f6fa;--muted:#a6a7b9;--pink:#ff367b;--green:#73e8bd;--amber:#ffb547;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:15px/1.5 "Segoe UI",Inter,Arial,sans-serif;background:radial-gradient(ellipse at 74% -35%,#3b172c 0,transparent 52%),var(--bg);min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select,input,textarea{border-radius:8px;border:1px solid var(--hair);background:var(--raised);padding:10px 14px}button{font-weight:600;transition:background .15s,transform .15s}button:hover{background:#282936}button:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}input,select,textarea{min-width:0}textarea{width:100%;resize:vertical;font:13px/1.55 var(--mono);background:#101118;color:#ebefff}input[type=checkbox]{accent-color:var(--pink)}[hidden]{display:none!important}
+main,header,footer{width:min(1150px,91vw);margin:auto}header,footer,.flex,.brand,.controls,.head,.row{display:flex;align-items:center;gap:12px}.head,header,footer,.row{justify-content:space-between}header{height:78px;border-bottom:1px solid var(--hair)}.brand{font-weight:750;letter-spacing:1.9px;font-size:14px}.brand svg{color:var(--pink);width:38px}.version,.mono,.small,.minor,code,pre,.number,.counter{font-family:var(--mono)}.version,.small,.minor{font-size:12px;color:var(--muted)}.version{border-left:1px solid var(--hair);padding-left:15px;letter-spacing:.3px;font-weight:400}.local{display:inline-flex;align-items:center;gap:8px}.local:before{content:'';background:var(--green);height:7px;width:7px;border-radius:100%}.eyebrow{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:#ff6b9b}
+h1,h2,p,pre,h3{margin:0}h1{font-size:clamp(34px,4.2vw,56px);line-height:1.12;letter-spacing:-.05em;font-weight:650;margin:10px 0}.intro{margin:38px 0 25px}.intro p{font-size:16px;max-width:780px;color:#b9bbcc}.dot{color:var(--pink)}h2{font-size:20px;letter-spacing:-.5px;font-weight:620}h3{font-size:16px}nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:20px}nav button{color:var(--muted);background:transparent;border-color:transparent;padding:9px 16px;font-size:14px}nav [aria-pressed=true]{color:white;background:#382032;border-color:#72304c}
+.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:18px;align-items:start}.block{border:1px solid var(--hair);border-radius:12px;background:var(--panel);overflow:hidden;min-width:0}.pad{padding:23px 24px}.actions{display:grid;gap:10px;margin-top:20px}.lede{color:var(--muted);font-size:14px;margin-top:6px}.action{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:13px;align-items:center;text-align:left;width:100%;padding:14px;background:#1a1b24}.action:hover{background:#24232e}.action strong{font-size:15px;font-weight:600;line-height:1.35}.action small{display:block;color:#b6b7c8;font:12px/1.45 var(--mono);margin-top:5px;overflow-wrap:anywhere}.number{font-size:13px;color:#cbcad7;display:grid;place-items:center;background:#101118;border:1px solid #373846;width:34px;height:34px;border-radius:50%}.action.hit{border-color:#295247;background:#152523}.hit .number{color:var(--green);border-color:#427967;background:#102e24}.hit .counter{color:var(--green)}.counter{color:#c3c4d2;font-size:13px;white-space:nowrap}.pushIcon{color:#ff709d;font-size:18px;margin-left:10px}.secondary{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.secondary button,.tiny{font-size:13px;font-weight:500;color:#d4d5e0;padding:7px 10px;background:transparent}.secondary button:hover,.tiny:hover{background:#292939}
+.status{position:relative;background:radial-gradient(ellipse at 100% -30%,#481d35,transparent 80%),#17151e}.status:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#94537855 .7px, transparent .9px);background-size:12px 12px;mask-image:linear-gradient(260deg,#000,transparent 75%)}.status>*{position:relative}.state{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:10px}.big{font-size:53px;letter-spacing:-3px;font-weight:620;line-height:1.1}.big span{font-size:24px;color:var(--muted);letter-spacing:-1px}.badge{display:inline-flex;border-radius:6px;padding:5px 10px;color:#ffc674;background:#35291d;font-size:13px;font-weight:600}.success .badge{color:var(--green);background:#173830}.bars{display:flex;gap:5px;margin:17px 0 10px}.bars span{height:5px;border-radius:2px;background:#383645;flex:1}.bars span.yes{background:var(--pink)}.success .bars .yes{background:var(--green)}.feedback{font-size:14px;color:#dbdbe4;min-height:22px;overflow-wrap:anywhere}.output{border-top:1px solid var(--hair);background:#0e1016}.codeTitle{text-transform:uppercase;letter-spacing:1px;font:12px var(--mono);color:#c5c6d6}.output pre,pre.code{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);font:13px/1.48 var(--mono);padding-top:16px}.output pre.empty{color:#9b9db2;min-height:113px;display:grid;align-content:center}.controls{border-top:1px solid var(--hair);margin-top:20px;padding-top:17px;gap:8px;flex-wrap:wrap}.controls .small{margin-right:auto}.pink{background:#f82770;border-color:transparent;color:#fff}.pink:hover{background:#db1459}details{margin-top:15px}summary{font-weight:600;font-size:14px;color:#dddeeb}summary::marker{color:var(--pink)}details p{font-size:14px;color:var(--muted);margin:12px 0}details textarea{margin-top:10px}details[open] summary{margin-bottom:10px}.sub{padding:16px 21px}.sub summary{font-size:15px}.panelList{margin-top:18px;display:grid;gap:14px}.panelList>details{margin:0}.panelList summary{font-size:16px}.panelList .code{background:#0a0b10;padding:14px;border:1px solid #292a35;border-radius:8px;margin:10px 0 14px}.log{list-style:none;padding:0;margin:0}.log li{display:grid;align-items:baseline;gap:16px;padding:10px 0;border-top:1px solid var(--hair);grid-template-columns:68px minmax(100px,.8fr) minmax(120px,1fr);font-size:13px}.log code,.log .small{overflow-wrap:anywhere}.log code{color:#ffc2d6}.log .small{color:#bcbdd0}footer{margin-top:28px;padding:18px 0 27px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}a{color:#f5abc3}.custom{margin:0 0 17px}.custom input,.custom select{font-size:14px;padding:8px 9px;width:100%}.config{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr;margin:12px 0}.custom label{font-size:12px;color:var(--muted);display:grid;gap:6px}.custom label.check{display:flex;align-items:center;gap:6px}.custom .check input{width:auto}.edit{display:grid;grid-template-columns:1.45fr 1.15fr 1.2fr 1fr .6fr 75px 36px;gap:8px;margin:8px 0;align-items:end}.edit .check{padding-bottom:10px}.edit button{height:39px;padding:7px 8px}.issues{color:#ffb5c9;font-size:14px}.hint{padding:10px 0}.tag{border:1px solid var(--hair);padding:4px 8px;border-radius:6px;white-space:nowrap;font-size:12px;color:#bfc0d1}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}#feedbackCopy{color:var(--green)}.copyrow{display:flex;align-items:center;gap:9px;margin-top:6px;flex-wrap:wrap}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.pad{padding:19px}.action{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:12px}.action small{font-size:11px}.number{height:29px;width:29px}.edit{grid-template-columns:1fr 1fr 1fr 1fr;align-items:end;border-top:1px solid var(--hair);padding:12px 0}.edit button{width:38px}.pushIcon{display:none}.version{display:none}}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}.intro{margin:24px 0 18px}.intro p{font-size:14px}header{height:63px}.brand{font-size:12px;gap:7px}.brand svg{width:30px}nav{gap:4px;margin-bottom:14px}nav button{padding:7px 10px;font-size:13px}h2{font-size:18px}.pad,.sub{padding:16px}.action small{font-size:12px}.action strong{font-size:14px}.log li{grid-template-columns:48px 1fr;gap:5px 12px}.log .small:last-child{grid-column:2}.row{flex-wrap:wrap}.config,.edit{grid-template-columns:1fr 1fr}.config label:first-child{grid-column:1/-1}footer{display:grid;gap:5px}.small{font-size:11px}.big{font-size:41px}.output pre.empty{min-height:70px}.tag{font-size:11px}.controls{margin-top:14px;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 31" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a10 10 0 0 1 16-11l7 8M39 13a10 10 0 0 1-16 11l-7-8"/><path d="M3 25h8l6-15 8 11 6-15h10"/></svg>SIGNAL LOOP <span class="version">GTM WEB &nbsp;/&nbsp; 1.0 RC1</span></div><span class="small local">Lokale Simulation</span></header>
+<main>
+<section class="intro"><div class="eyebrow">Engagement Builder</div><h1>Wann zählt ein Besuch<span class="dot">?</span></h1><p>Spiele einzelne Aktionen durch und beobachte, wann dein eigenes Engagement-Event entsteht.</p></section>
+<nav id="presets" aria-label="Testszenario"></nav>
+<section id="custom" class="block pad custom" hidden>
+<div class="row"><h2>Deine Regeln</h2><button class="tiny" id="add">+ Regel</button></div>
+<div class="config"><label>Verknüpfung<select id="mode"><option value="any">Mindestens N aus M</option><option value="all">Alle in beliebiger Reihenfolge</option><option value="sequence">Sequenz</option></select></label><label>Schwelle<input type="number" min="2" max="20" value="2" id="threshold"></label><label>Minuten<input id="mins" type="number" min="1" max="1440" value="30"></label></div>
+<div id="editRows"></div>
+<p class="lede hint">Ohne Parameter „ist gleich“ wählen und den Wert leer lassen. Ein Klick auf eine Aktion simuliert einen passenden Push. Abweichende Werte kannst du unten als JSON testen.</p>
+<div class="flex"><button id="apply" class="pink">Regeln anwenden</button><span id="problem" role="status" class="issues"></span></div>
+</section>
+<div class="grid">
+<section class="block pad">
+<div class="row"><h2 id="title"></h2><span class="tag" id="logic"></span></div>
+<p class="lede" id="desc"></p>
+<div id="actions" class="actions"></div>
+<div class="secondary" id="extras"></div>
+<div class="controls"><span id="clock" class="small">00:00</span><button id="wait" class="tiny">+ 30 Min.</button><button class="tiny" id="reset">Zurücksetzen</button></div>
+<details><summary>Eigenen Push testen</summary><label class="sr" for="customPush">Ereignis als JSON</label><textarea rows="4" spellcheck="false" id="customPush"></textarea><div class="copyrow"><button id="push" class="tiny pink">JSON ausführen</button><span role="alert" id="error" class="issues"></span></div></details>
+</section>
+<section class="block" id="result">
+<div class="pad status"><div class="row"><h2>Erfüllte Regeln</h2><span class="small" id="window"></span></div>
+<div class="state"><div class="big" id="score"></div><span id="state" class="badge"></span></div>
+<div class="bars" aria-hidden="true" id="bars"></div>
+<p aria-live="polite" class="feedback" id="feedback"></p></div>
+<div class="pad output"><div class="row"><span class="codeTitle">Data Layer · Ausgabe</span><span id="emitted" class="small"></span></div><pre id="payload" class="empty"></pre></div>
+</section></div>
+<div class="panelList">
+<details class="block sub" id="history"><summary>Testverlauf <span class="small" id="count"></span></summary><ol id="log" class="log"></ol></details>
+<details class="block sub" id="handover"><summary>In GTM nachstellen</summary>
+<p id="setup"></p><div class="row"><h3>Benutzerdefiniertes Ereignis mit Regex</h3><button data-copy="regex" class="tiny">Regex kopieren</button></div><pre id="regex" class="code"></pre>
+<div class="row"><h3>Testfolge für die Browserkonsole</h3><button class="tiny" data-copy="snippet">Testfolge kopieren</button></div>
+<p>Nur in einer isolierten Testumgebung nutzen. Reale Tags könnten auf diese Namen reagieren. Vorher den Teststand zurücksetzen und den Analytics-Consent prüfen.</p>
+<pre id="snippet" class="code"></pre><span id="feedbackCopy" class="small" role="status"></span>
+</details></div>
+</main><footer><span>Die Simulation nutzt den Tag-Code mit lokalen GTM-Nachbildungen und einer Testuhr.</span><span>Keine Netzwerkaufrufe oder echten Cookies.</span></footer>
+<script>
+'use strict';
+function runTag(data, require) {
+// SIGNAL LOOP | Engagement Builder · Web · 1.0.0-rc.1
+// One invocation per incoming GTM event. No polling and no dataLayer patch.
+const dl = require('copyFromDataLayer');
+const fromWindow = require('copyFromWindow');
+const createQueue = require('createQueue');
+const storage = require('templateStorage');
+const readCookie = require('getCookieValues');
+const writeCookie = require('setCookie');
+const consent = require('isConsentGranted');
+const listen = require('addConsentListener');
+const clock = require('getTimestampMillis');
+const type = require('getType');
+const str = require('makeString');
+const num = require('makeNumber');
+const math = require('Math');
+const json = require('JSON');
+const keysOf = require('Object');
+const base64 = require('toBase64');
+const log = require('logToConsole');
+
+const scope = data.scope || 'page';
+const persistent = scope === 'cookie';
+const slot = str(data.slot || '1');
+const key = 'sl_eng_' + slot;
+const label = 'SL Engagement / ' + slot;
+const source = data.source || 'simple';
+const output = data.output || 'push';
+const mode = source === 'advanced' ? (data.mode || 'all') :
+  (source === 'demo' ? 'any' : 'all');
+const limit = integer(data.minutes, 30, 1, 1440);
+const duration = limit * 60000;
+const id = clean(data.profile);
+const signal = clean(data.signal);
+const reset = clean(data.reset);
+const debug = data.debug === true;
+const enabled = data.cmp === true || data.cmp === 'granted' || data.cmp === 'true';
+
+function info(reason, count) {
+  if (debug) log(label, reason, count === undefined ? '' : count);
+}
+function ok(reason) {
+  if (reason) info(reason);
+  data.gtmOnSuccess();
+}
+function bad(reason) {
+  log(label, reason);
+  data.gtmOnFailure();
+}
+function clean(v) {
+  const t = type(v);
+  if (t === 'string' || t === 'boolean' || t === 'number') return str(v).trim();
+  return '';
+}
+function integer(v, fallback, low, high) {
+  const s = clean(v);
+  if (s === '') return fallback;
+  if (!s.match('^[0-9]+$')) return 0;
+  const n = num(s);
+  return n >= low && n <= high ? n : 0;
+}
+function decimal(s) {
+  return !!s.match('^-?[0-9]+([.][0-9]+)?$') && s.length <= 30;
+}
+function eventName(s) {
+  return !!s.match('^[a-zA-Z0-9_][a-zA-Z0-9_.:-]{0,99}$') && s.indexOf('gtm.') !== 0;
+}
+function cookieOptions(seconds) {
+  return {path: '/', secure: true, samesite: 'Lax', 'max-age': seconds};
+}
+function erase() {
+  storage.removeItem(key);
+  storage.removeItem(key + '_last');
+  storage.removeItem(key + '_cfg');
+  if (persistent) writeCookie(key, '', cookieOptions(0), false);
+}
+function atPath(obj, path) {
+  const parts = path.split('.');
+  let cur = obj;
+  for (let p = 0; p < parts.length; p++) {
+    const k = parts[p];
+    if (type(cur) === 'array') {
+      if (!k.match('^(0|[1-9][0-9]*)$') || num(k) >= cur.length) return undefined;
+      cur = cur[num(k)];
+    } else {
+      if (type(cur) !== 'object' || keysOf.keys(cur).indexOf(k) < 0) return undefined;
+      cur = cur[k];
+    }
+  }
+  return cur;
+}
+function sameMessage(item, name, uid) {
+  return type(item) === 'object' && item.event === name &&
+    item['gtm.uniqueEventId'] === uid;
+}
+function currentPush(name, uid) {
+  const list = fromWindow('dataLayer');
+  if (type(list) !== 'array') return undefined;
+  let found;
+  for (let j = list.length - 1; j >= 0; j--) {
+    let candidate = list[j];
+    // Some GTM template pushes appear as a single-property wrapper.
+    if (type(candidate) === 'object' && candidate.event === undefined &&
+        candidate['gtm.uniqueEventId'] === undefined) {
+      const fields = keysOf.keys(candidate);
+      if (fields.length === 1) candidate = candidate[fields[0]];
+    }
+    if (sameMessage(candidate, name, uid)) {
+      if (found) return undefined;
+      found = candidate;
+    }
+  }
+  return found;
+}
+function accepts(rule, msg) {
+  if (!rule.path) return true;
+  if (!msg) return false;
+  const actual = atPath(msg, rule.path);
+  const t = type(actual);
+  if (t !== 'string' && t !== 'number' && t !== 'boolean') return false;
+  const value = str(actual);
+  const wanted = rule.value;
+  if (rule.op === 'exists') return value.trim() !== '';
+  if (rule.op === 'eq') return value === wanted;
+  if (rule.op === 'neq') return value !== wanted;
+  if (rule.op === 'contains') return value.indexOf(wanted) >= 0;
+  if (rule.op === 'starts') return value.indexOf(wanted) === 0;
+  if (rule.op === 'in') {
+    const options = wanted.split('|');
+    for (let o = 0; o < options.length; o++) {
+      if (options[o].trim() === value) return true;
+    }
+    return false;
+  }
+  if (!decimal(value)) return false;
+  if (rule.op === 'gte') return num(value) >= num(wanted);
+  if (rule.op === 'lte') return num(value) <= num(wanted);
+  return false;
+}
+// Compact configuration checksum, never calculated from a visitor's input.
+function configCode(config) {
+  const serialized = json.stringify(config);
+  const cache = storage.getItem(key + '_cfg');
+  if (cache && cache.serialized === serialized) return cache.code;
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+  const encoded = base64(serialized);
+  let n = 23;
+  for (let i = 0; i < encoded.length; i++) {
+    n = (n * 67 + alphabet.indexOf(encoded.charAt(i)) + 1) % 2147483647;
+  }
+  storage.setItem(key + '_cfg', {serialized:serialized, code:str(n)});
+  return str(n);
+}
+function summary(counts, rules, threshold) {
+  let total = 0;
+  let missing = false;
+  for (let i = 0; i < rules.length; i++) {
+    if (counts[i] === rules[i].min) total++;
+    else if (rules[i].must) missing = true;
+  }
+  return {total: total, done: total >= threshold && !missing};
+}
+function decode(raw, code, now, rules, threshold) {
+  if (type(raw) !== 'string' || raw.length > 200) return undefined;
+  const parts = raw.split('.');
+  if (parts.length !== rules.length + 4 || parts[1] !== id || parts[2] !== code ||
+      !parts[3].match('^[0-9]{1,14}$')) return undefined;
+  const start = num(parts[3]);
+  if (start > now || now - start >= duration) return undefined;
+  const counts = [];
+  let open = false;
+  for (let i = 0; i < rules.length; i++) {
+    if (!parts[i + 4].match('^[0-9]{1,2}$')) return undefined;
+    const c = num(parts[i + 4]);
+    if (c > rules[i].min || (mode === 'sequence' && open && c > 0)) return undefined;
+    if (c < rules[i].min) open = true;
+    counts.push(c);
+  }
+  const done = summary(counts, rules, threshold).done;
+  if (parts[0] !== (done ? '1' : '0')) return undefined;
+  return {start: start, counts: counts, done: done};
+}
+
+if (['1','2','3','4','5'].indexOf(slot) < 0 ||
+    ['page','cookie'].indexOf(scope) < 0 || ['push','store'].indexOf(output) < 0 ||
+    ['simple','advanced','demo'].indexOf(source) < 0 ||
+    ['any','all','sequence'].indexOf(mode) < 0 || !limit ||
+    !id.match('^[a-zA-Z][a-zA-Z0-9_-]{0,31}$')) return bad('Konfiguration, Profil oder Zeitfenster prüfen.');
+if (output === 'store' && !persistent) return bad('Nur speichern erfordert den Cookie-Modus.');
+if (output === 'push' && !signal.match('^[a-zA-Z][a-zA-Z0-9_]{0,39}$')) return bad('Ausgabe-Event prüfen.');
+if (reset && (!eventName(reset) || (output === 'push' && reset === signal))) return bad('Reset-Event prüfen.');
+
+if (!consent('analytics_storage') || (persistent && !enabled)) {
+  storage.removeItem(key);
+  storage.removeItem(key + '_last');
+  storage.removeItem(key + '_cfg');
+  return ok('Keine Freigabe. Kein Zugriff auf Event oder Cookie.');
+}
+const name = dl('event');
+if (!name || (output === 'push' && name === signal)) return ok();
+if (reset && name === reset) {
+  erase();
+  return ok('Profil zurückgesetzt.');
+}
+let rows = data.rules;
+if (source === 'simple') {
+  rows = [{eventName: data.first}, {eventName: data.second}];
+} else if (source === 'demo') {
+  rows = [
+    {eventName:'sl_demo_case'},
+    {eventName:'sl_demo_insight', path:'read_percent', op:'gte', value:'75'},
+    {eventName:'sl_demo_cta', path:'target', op:'eq', value:'contact'}
+  ];
+}
+if (type(rows) !== 'array' || rows.length < 2 || rows.length > 20) return bad('2 bis 20 Regeln eintragen.');
+const threshold = mode === 'any' ? (source === 'demo' ? 2 : integer(data.threshold, 2, 2, rows.length)) : rows.length;
+if (!threshold) return bad('Schwelle muss zwischen 2 und der Regelanzahl liegen.');
+const rules = [];
+let relevant = false;
+let filtered = false;
+let mandatory = 0;
+for (let i = 0; i < rows.length; i++) {
+  const row = rows[i];
+  if (type(row) !== 'object') return bad('Unlesbare Regel.');
+  const event = clean(row.eventName);
+  const path = clean(row.path);
+  const op = row.op || 'eq';
+  const value = clean(row.value);
+  const min = integer(row.min, 1, 1, 99);
+  const must = mode === 'any' && row.must === 'yes';
+  if (!eventName(event) || (output === 'push' && event === signal) || event === reset ||
+      !min || ['eq','neq','starts','contains','in','gte','lte','exists'].indexOf(op) < 0 ||
+      (row.must && row.must !== 'no' && row.must !== 'yes')) return bad('Event, Operator oder Anzahl in Zeile ' + (i + 1) + ' prüfen.');
+  if (path) {
+    const segments = path.split('.');
+    if (segments.length > 12 || path.length > 128 || !path.match('^[a-zA-Z0-9_-]+([.][a-zA-Z0-9_-]+)*$') ||
+        segments.indexOf('__proto__') >= 0 || segments.indexOf('constructor') >= 0 || segments.indexOf('prototype') >= 0 ||
+        (op !== 'exists' && !value) || (op === 'exists' && value) || value.length > 200 ||
+        ((op === 'gte' || op === 'lte') && !decimal(value))) return bad('Parameterpfad oder Wert in Zeile ' + (i + 1) + ' prüfen.');
+    if (op === 'in' && value.split('|').some(v => !v.trim())) return bad('Leerer Eintrag in Werteliste.');
+  } else if (value || op !== 'eq') return bad('Ohne Parameter den Wert leer lassen und ist gleich wählen.');
+  for (let j = 0; j < rules.length; j++) {
+    const prev = rules[j];
+    if (event === prev.event && mode !== 'sequence' &&
+        (!path || prev.path !== path || op !== 'eq' || prev.op !== 'eq' || value === prev.value)) {
+      return bad('Gleiche Events brauchen verschiedene Gleichheitswerte am selben Pfad oder eine Sequenz.');
+    }
+  }
+  if (must) mandatory++;
+  if (name === event) {
+    relevant = true;
+    if (path) filtered = true;
+  }
+  rules.push({event:event, path:path, op:op, value:value, min:min, must:must});
+}
+if (!relevant) return ok();
+const uid = dl('gtm.uniqueEventId');
+if ((type(uid) !== 'number' && type(uid) !== 'string') || !clean(uid)) return ok('Keine GTM-Event-ID.');
+if (storage.getItem(key + '_last') === uid) return ok('Bereits verarbeitet.');
+const watchKey = key + '_watch_' + scope;
+if (!storage.getItem(watchKey)) {
+  listen('analytics_storage', (kind, granted) => {
+    if (!granted) erase();
+  });
+  storage.setItem(watchKey, true);
+}
+const now = clock();
+const signatureRows = rules.map(r => [r.event, r.path, r.op, r.value, r.min, r.must]);
+const code = configCode([1, id, scope, limit, output, signal, reset, mode, threshold, signatureRows]);
+let raw;
+if (persistent) {
+  const values = readCookie(key, false);
+  if (type(values) !== 'array' || values.length > 1) return bad('Cookie nicht eindeutig lesbar.');
+  raw = values[0];
+} else raw = storage.getItem(key);
+const previous = decode(raw, code, now, rules, threshold);
+if (previous && previous.done) return ok('Bereits qualifiziert.');
+const counts = previous ? previous.counts : rules.map(r => 0);
+const start = previous ? previous.start : now;
+let message;
+if (filtered) {
+  message = currentPush(name, uid);
+  if (!message) return ok('Kein eindeutiger Push mit dieser Event-ID.');
+}
+let index = -1;
+for (let i = 0; i < rules.length && index < 0; i++) {
+  const rule = rules[i];
+  if (counts[i] < rule.min) {
+    if (rule.event === name && accepts(rule, message)) index = i;
+    else if (mode === 'sequence') return ok('Anderer Schritt erwartet.');
+  }
+}
+if (index < 0) return ok('Keine offene Regel getroffen.');
+counts[index] = counts[index] + 1;
+const result = summary(counts, rules, threshold);
+const state = (result.done ? '1.' : '0.') + id + '.' + code + '.' + start + '.' + counts.join('.');
+if (persistent) {
+  const seconds = math.ceil((duration - (now - start)) / 1000);
+  writeCookie(key, state, cookieOptions(seconds), false);
+  const check = readCookie(key, false);
+  if (type(check) !== 'array' || check.length !== 1 || check[0] !== state) {
+    return bad('Cookie nicht gespeichert. HTTPS, Consent und Browser prüfen.');
+  }
+} else storage.setItem(key, state);
+storage.setItem(key + '_last', uid);
+info(result.done ? 'Qualifiziert' : 'Zwischenstand', counts.join(' / '));
+if (result.done && output === 'push') {
+  const push = createQueue('dataLayer');
+  push({
+    event: signal,
+    sl_engagement: {
+      profile: id,
+      qualified: true,
+      mode: mode,
+      matched: result.total,
+      required: math.max(threshold, mandatory),
+      total: rules.length,
+      last_rule: index + 1,
+      elapsed_ms: now - start,
+      window_minutes: limit,
+      scope: scope
+    }
+  });
+}
+return ok();
+}
+const $=id=>document.getElementById(id);
+function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined) node.textContent=txt;if(cls)node.className=cls;return node;}
+const demo=[
+ {eventName:'sl_demo_case'},
+ {eventName:'sl_demo_insight',path:'read_percent',op:'gte',value:'75'},
+ {eventName:'sl_demo_cta',path:'target',op:'eq',value:'contact'}
+];
+const pres=[
+ {tab:'Website',title:'Website-Demo',source:'demo',mode:'any',rows:demo,
+  desc:'Zwei verschiedene Aktionen reichen. Mehrere Aufrufe derselben Case Study zählen nur einmal.',
+  names:['Case Study öffnen','Artikel bis 75 % lesen','Kontakt-CTA klicken'],
+  extras:[['Nur 40 % gelesen',{event:'sl_demo_insight',read_percent:40}],['CTA ohne Ziel',{event:'sl_demo_cta'}]]},
+ {tab:'Reiseportal',title:'Hotelinteresse',source:'advanced',mode:'any',
+ rows:[{eventName:'date_change'},{eventName:'gallery_view',path:'type',op:'eq',value:'hotel'},{eventName:'clickout',path:'destination',op:'eq',value:'partner',must:'yes'}],
+ desc:'Mindestens zwei Aktionen. Der Klick zum Anbieter ist Pflicht. Datum und Galerie allein genügen daher noch nicht.',
+ names:['Reisedatum ändern','Hotelgalerie öffnen','Zum Anbieter wechseln'],
+ extras:[['Galerie einer Stadt',{event:'gallery_view',type:'city'}],['Interner Link',{event:'clickout',destination:'internal'}]]},
+ {tab:'Onlineshop',title:'Kaufinteresse',source:'advanced',mode:'sequence',
+ rows:[{eventName:'view_item',min:'2'},{eventName:'add_to_cart',path:'ecommerce.value',op:'gte',value:'50'},{eventName:'begin_checkout'}],
+ desc:'Erst zwei Produktaufrufe, dann mindestens 50 € im Warenkorb-Event und zuletzt der Checkout. Verfrühte Schritte zählen nicht.',
+ names:['Produkt aufrufen','Artikel für 50 € hinzufügen','Checkout beginnen'],
+ extras:[['Artikel für 15 €',{event:'add_to_cart',ecommerce:{value:15}}]]},
+ {tab:'Schnellstart',title:'Zwei Event-Namen',source:'simple',mode:'all',
+ rows:[{eventName:'case_study_view'},{eventName:'contact_click'}],
+ desc:'Beide Aktionen sind erforderlich. Probiere sie auch in umgekehrter Reihenfolge aus.',
+ names:['Case Study ansehen','Kontakt anklicken']},
+ {tab:'Eigene Regeln',title:'Eigener Test',source:'advanced',mode:'any',rows:demo,desc:'Die Schaltflächen verwenden passende Beispielwerte für deine zuletzt angewendeten Regeln.'}
+];
+const ops={eq:'ist gleich',neq:'ist ungleich',gte:'≥ Zahl',lte:'≤ Zahl',contains:'enthält',starts:'beginnt mit',in:'einer von (a|b)',exists:'vorhanden'};
+const signs={eq:'=',neq:'≠',gte:'≥',lte:'≤',contains:'enthält',starts:'beginnt mit',in:'in',exists:'vorhanden'};
+let idx=0,cfg,preset,mem,historyItems,feed,emissions,ms,uid,logs,fail,nowMsg,tip;
+const baseTime=1700000000000;
+const apis={
+  getType:x=>x===null?'null':Array.isArray(x)?'array':typeof x,makeNumber:Number,makeString:String,JSON,Math,Object,
+  toBase64:s=>btoa(Array.from(new TextEncoder().encode(s),i=>String.fromCharCode(i)).join('')),
+  templateStorage:{getItem:k=>mem[k],setItem:(k,v)=>{mem[k]=v},removeItem:k=>{delete mem[k]}},
+  copyFromWindow:()=>feed,copyFromDataLayer:k=>nowMsg[k],createQueue:()=>payload=>emissions.push(payload),
+  isConsentGranted:()=>true,addConsentListener:()=>{},getTimestampMillis:()=>baseTime+ms,
+  logToConsole:(prefix,reason)=>logs.push(reason),getCookieValues:()=>[],setCookie:()=>{}
+};
+function run(obj){
+  logs=[];fail=false;nowMsg={...obj,'gtm.uniqueEventId':++uid};feed.push(nowMsg);
+  runTag({...cfg,gtmOnSuccess:()=>{},gtmOnFailure:()=>{fail=true}},k=>apis[k]);
+  return logs[0]||'Keine passende Regel.';
+}
+function example(rule){
+ const e={event:rule.eventName};
+ if(rule.path){
+  const seg=rule.path.split('.');let cur=e;
+  for(let i=0;i<seg.length;i++){
+   const k=seg[i];
+   if(['__proto__','prototype','constructor'].includes(k))throw new Error('Ungültiger Pfad.');
+   if(i===seg.length-1){
+    const val=rule.value||'';
+    cur[k]=rule.op==='exists'?'ja':rule.op==='neq'?val+'_andere':rule.op==='in'?val.split('|')[0].trim():['lte','gte'].includes(rule.op)?Number(val):val;
+   } else {cur[k]={};cur=cur[k];}
+  }
+ }
+ return e;
+}
+function description(r){return r.eventName+(r.path?' · '+r.path+' '+signs[r.op||'eq']+' '+(r.value||''):'')+(r.must==='yes'&&preset.mode==='any'?' · Pflicht':'');}
+function time(){const secs=Math.floor(ms/1000);return String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');}
+function read(){
+ const raw=(mem.sl_eng_1||'').split('.');
+ const current=raw.length>3&&(baseTime+ms-Number(raw[3]))<Number(cfg.minutes)*60000;
+ const counts=preset.rows.map((r,i)=>current?Number(raw[i+4]):0);
+ const amounts=preset.rows.map((r,i)=>counts[i]>=Number(r.min||1));
+ return {counts,amounts,total:amounts.filter(Boolean).length,done:current&&raw[0]==='1',start:current?Number(raw[3]):0};
+}
+function render(){
+ const s=read(),n=preset.rows.length;
+ $('clock').textContent='Testuhr '+time();
+ const remaining=Math.ceil((s.start+Number(cfg.minutes)*60000-ms-baseTime)/1000);
+ $('window').textContent=s.start?Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')+' Min. übrig':cfg.minutes+' Min. Fenster';
+ $('state').textContent=s.done?'Qualifiziert':s.start?'In Prüfung':'Bereit';
+ $('result').classList.toggle('success',s.done);
+ $('score').replaceChildren(document.createTextNode(s.total+' '),el('span','/ '+n));
+ $('bars').replaceChildren(...s.amounts.map(yes=>el('span',undefined,yes?'yes':'')));
+ $('feedback').textContent=tip;
+ $('actions').replaceChildren();
+ preset.rows.forEach((r,i)=>{
+  const b=el('button',undefined,'action'+(s.amounts[i]?' hit':''));
+  b.title=JSON.stringify(example(r));const label=el('span');
+  label.append(el('strong',preset.names?.[i]||'Aktion '+(i+1)),el('small',description(r)));
+  const c=el('span',s.counts[i]+' / '+(r.min||1),'counter');c.append(el('span','↗','pushIcon'));
+  b.append(el('span',s.amounts[i]?'✓':String(i+1).padStart(2,'0'),'number'),label,c);
+  b.addEventListener('click',()=>{fire(example(r));$('actions').children[i].focus({preventScroll:true})});
+  $('actions').append(b);
+ });
+ $('emitted').textContent=emissions.length+' × '+cfg.signal;
+ $('payload').classList.toggle('empty',!emissions.length);
+ $('payload').textContent=emissions.length?JSON.stringify(emissions[emissions.length-1],null,2):'// Noch kein Event ausgelöst';
+ $('payload').previousElementSibling.firstElementChild.textContent=emissions.length?'Letzte Ausgabe':'Data Layer · Ausgabe';
+ $('count').textContent='('+historyItems.length+')';
+ $('log').replaceChildren(...historyItems.slice(-30).reverse().map(e=>{
+  const li=el('li');li.append(el('span',e[0],'small'),el('code',e[1]),el('span',e[2],'small'));return li;
+ }));
+ if(!historyItems.length)$('log').append(el('li','Noch keine Aktionen.'));
+}
+function fire(obj){
+ $('error').textContent='';
+ ms+=1000;
+ const n=emissions.length;
+ const reason=run(obj);
+ const s=read();
+ tip=reason;
+ if(emissions.length>n)tip='Schwelle erreicht. Ein Signal wurde ausgelöst.';
+ else if(reason==='Zwischenstand'){
+   const needed=preset.rows.find((r,i)=>r.must==='yes'&&!s.amounts[i]);
+   if(needed&&cfg.mode==='any')tip='Es fehlt die Pflichtaktion „'+needed.eventName+'“.';
+   else if(cfg.mode==='sequence')tip='Als Nächstes zählt „'+preset.rows[s.amounts.indexOf(false)].eventName+'“.';
+   else tip='Treffer erfasst. Die Schwelle ist noch offen.';
+ } else if(reason==='Bereits qualifiziert.')tip='Bereits qualifiziert. Kein zweites Signal im selben Fenster.';
+ else if(reason==='Keine offene Regel getroffen.')tip='Filter verfehlt oder Regel bereits erfüllt.';
+ historyItems.push([time(),obj.event,tip]);render();
+}
+function reset(){
+ mem={};historyItems=[];feed=[];emissions=[];ms=0;uid=0;logs=[];fail=false;
+ tip='Wähle die erste Aktion für deinen Test.';
+ $('error').textContent='';$('feedbackCopy').textContent='';render();
+}
+function choose(i){
+ idx=i;preset=pres[i];
+ [...$('presets').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+ $('custom').hidden=i!==4;
+ cfg={source:preset.source,profile:'website_v1',signal:'sl_engaged',scope:'page',output:'push',debug:true,minutes:preset.minutes||'30',reset:'sl_demo_reset',slot:'1',first:preset.rows[0].eventName,second:preset.rows[1].eventName,rules:preset.rows,mode:preset.mode,threshold:preset.threshold||'2'};
+ $('title').textContent=preset.title;
+ $('logic').textContent=cfg.mode==='sequence'?'Sequenz':cfg.mode==='any'?cfg.threshold+' aus '+preset.rows.length:'Alle Regeln';
+ $('desc').textContent=preset.desc;
+ $('wait').textContent='+ '+cfg.minutes+' Min.';
+ $('customPush').value=JSON.stringify(example(preset.rows[1]),null,2);
+ $('extras').replaceChildren();
+ (preset.extras||[]).forEach(([name,obj])=>{const b=el('button',name);b.onclick=()=>fire(obj);$('extras').append(b)});
+ $('extras').hidden=!preset.extras;
+ $('regex').textContent='^('+[...new Set([...preset.rows.map(r=>r.eventName),'sl_demo_reset'])].map(s=>s.split('.').join('\\.')).join('|')+')$';
+ $('snippet').textContent=[{event:'sl_demo_reset'},...preset.rows.flatMap(r=>Array.from({length:Number(r.min||1)},()=>example(r)))].map(o=>'window.dataLayer.push('+JSON.stringify(o)+');').join('\n');
+ $('setup').textContent=(cfg.source==='demo'?'Wähle im Tag „Website-Demo“.':cfg.source==='simple'?'Wähle „Schnellstart“ und übernimm die beiden Event-Namen.':'Wähle „Eigene Regeln“ und übernimm die Zeilen der Simulation. Verknüpfung „'+$('logic').textContent+'“.')+' Lege das Zeitfenster auf '+cfg.minutes+' Minuten fest und verwende „Aktuelle Seite“. Der Trigger muss einmal pro Eingabe-Event feuern. Erwartete Ausgabe ist sl_engaged.';
+ reset();
+}
+function add(r={}){
+ if($('editRows').children.length>=20)return;
+ const box=el('div',undefined,'edit');
+ function field(k,name,v,choices){
+  const lab=el('label',name);const control=el(choices?'select':'input');control.dataset.key=k;
+  if(choices)Object.entries(choices).forEach(([val,t])=>{const opt=el('option',t);opt.value=val;control.append(opt)});
+  control.value=v;lab.append(control);box.append(lab);
+ }
+ field('eventName','Event',r.eventName||'');field('path','Parameter',r.path||'');field('op','Vergleich',r.op||'eq',ops);field('value','Wert',r.value||'');field('min','Treffer',r.min||'1');
+ const lab=el('label','Pflicht','check');const c=el('input');c.type='checkbox';c.checked=r.must==='yes';lab.prepend(c);box.append(lab);
+ const b=el('button','×');b.setAttribute('aria-label','Regel entfernen');b.onclick=()=>box.remove();box.append(b);$('editRows').append(box);c.disabled=$('mode').value!=='any';
+}
+function apply(){
+ const rows=[...$('editRows').children].map(box=>{
+  const r={must:box.querySelector('[type=checkbox]').checked?'yes':'no'};
+  box.querySelectorAll('[data-key]').forEach(f=>r[f.dataset.key]=f.value.trim());
+  return r;
+ });
+ const tmp={...pres[4],rows,mode:$('mode').value,threshold:$('threshold').value,minutes:$('mins').value};
+ const backup=cfg;
+ cfg={...cfg,source:'advanced',rules:rows,mode:tmp.mode,threshold:tmp.threshold,minutes:tmp.minutes};
+ let issue='';
+ if(!tmp.minutes||(!tmp.threshold&&tmp.mode==='any'))issue='Zahlenfelder ausfüllen.';
+ else if(rows.some(r=>r.path.split('.')[0]==='event'||r.path==='gtm.uniqueEventId'))issue='Der Event-Name ist kein Filterparameter.';
+ else {
+   const oldMem=mem;mem={};
+   const reason=run({event:'gtm.validation'});
+   if(fail)issue=reason;
+   mem=oldMem;
+ }
+ cfg=backup;
+ $('problem').textContent=issue;
+ if(issue)return;
+ pres[4]=tmp;choose(4);$('problem').textContent='Angewendet. Teststand zurückgesetzt.';
+}
+pres.forEach((p,i)=>{const b=el('button',p.tab);b.onclick=()=>choose(i);$('presets').append(b)});
+$('mode').onchange=()=>{
+ const locked=$('mode').value!=='any';$('threshold').disabled=locked;
+ document.querySelectorAll('#editRows [type=checkbox]').forEach(c=>c.disabled=locked);
+};
+$('apply').onclick=apply;$('add').onclick=()=>add();demo.forEach(add);
+$('reset').onclick=reset;
+$('wait').onclick=()=>{ms+=Number(cfg.minutes)*60000;tip='Neues Zeitfenster. Der nächste Treffer startet die Zählung.';historyItems.push([time(),'Testuhr',tip]);render()};
+$('push').onclick=()=>{
+ let obj;
+ try {obj=JSON.parse($('customPush').value)}catch{$('error').textContent='Bitte gültiges JSON eingeben.';return}
+ if(!obj||typeof obj.event!=='string'||!obj.event.trim()||Array.isArray(obj)){$('error').textContent='Ein Objekt mit event fehlt.';return}
+ fire(obj);
+};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+ const node=$(b.dataset.copy);
+ try{await navigator.clipboard.writeText(node.textContent);$('feedbackCopy').textContent='Kopiert.'}
+ catch{const range=document.createRange();range.selectNodeContents(node);getSelection().removeAllRanges();getSelection().addRange(range);$('feedbackCopy').textContent='Markiert. Mit Strg+C oder ⌘C kopieren.'}
+});
+choose(0);
+</script>
+</body></html>
